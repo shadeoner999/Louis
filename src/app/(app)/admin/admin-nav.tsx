@@ -8,6 +8,7 @@ import {
   IconUsers,
   IconBuilding,
   IconHistory,
+  IconAdjustments,
 } from "@tabler/icons-react";
 
 const sections = [
@@ -16,6 +17,7 @@ const sections = [
     items: [
       { href: "/admin", labelKey: "overview", icon: IconChartBar },
       { href: "/admin/cabinet", labelKey: "configuration", icon: IconBuilding },
+      { href: "/admin/defaults", labelKey: "defaults", icon: IconAdjustments },
     ],
   },
   {

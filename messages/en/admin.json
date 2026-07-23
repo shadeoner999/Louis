@@ -6,8 +6,61 @@
     "groupSecurity": "Security",
     "overview": "Overview",
     "configuration": "Configuration",
+    "defaults": "Default config",
     "users": "Users",
     "auditLog": "Audit log"
+  },
+  "defaults": {
+    "title": "Default configuration",
+    "subtitle": "Define the firm's base config (keys, models, OCR). It is copied into every new account on creation — collaborators get a working seat from their first login, and remain free to change everything afterwards.",
+    "keys": {
+      "title": "Default provider keys",
+      "help": "Copied into every new user's account. The key marked as default is used by chat and pipelines.",
+      "provider": "Provider",
+      "label": "Label",
+      "labelPlaceholder": "e.g. Firm Mistral",
+      "apiKey": "API key",
+      "baseUrl": "Base URL",
+      "defaultBadge": "Default",
+      "setDefault": "Set as default",
+      "delete": "Delete",
+      "saveWithoutTest": "Save without testing",
+      "savedTested": "Key tested and added to defaults.",
+      "saved": "Key added to defaults.",
+      "testing": "Testing…",
+      "add": "Add key"
+    },
+    "models": {
+      "title": "Default models",
+      "help": "Checked models are enabled in every new user's pickers."
+    },
+    "ocr": {
+      "title": "Default OCR",
+      "help": "OCR engine applied by default to new accounts for scanned PDFs.",
+      "autoLabel": "Automatic",
+      "autoDesc": "Louis picks the best available route (recommended).",
+      "mistralLabel": "Mistral OCR",
+      "mistralDesc": "Mistral's dedicated OCR endpoint. Requires a Mistral key.",
+      "visionLabel": "Vision model",
+      "visionDesc": "OCR via a multimodal model of your choice.",
+      "tesseractLabel": "Tesseract (local)",
+      "tesseractDesc": "100% local, free, offline.",
+      "provider": "Provider",
+      "model": "Multimodal model",
+      "noProvider": "No default key",
+      "visionNote": "On seed, the copied key of this provider in the user's account is used. Without a resolvable key, it falls back to automatic mode.",
+      "saved": "OCR preference saved.",
+      "saving": "Saving…",
+      "save": "Save OCR"
+    },
+    "push": {
+      "title": "Apply to existing accounts",
+      "help": "Re-push the defaults to already-created accounts. Idempotent: never overwrites users' existing customizations.",
+      "done": "Defaults applied to {count} account(s).",
+      "applySelected": "Apply to selection ({count})",
+      "applyAll": "Apply to all",
+      "applying": "Applying…"
+    }
   },
   "overview": {
     "title": "Overview",

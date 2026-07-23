@@ -10,6 +10,7 @@ import { db } from "@/db";
 import { users } from "@/db/schema";
 import { requireAdmin } from "@/lib/auth/permissions";
 import { recordAudit } from "@/lib/audit";
+import { applyCabinetDefaults } from "@/lib/cabinet-defaults/apply";
 
 const createSchema = z.object({
   email: z.email(),
@@ -39,19 +40,34 @@ export async function createUser(
 
   const passwordHash = await bcrypt.hash(parsed.data.password, 12);
 
+  let newUserId: string;
   try {
-    await db.insert(users).values({
-      email: parsed.data.email,
-      name: parsed.data.name,
-      passwordHash,
-      role: parsed.data.role,
-    });
+    const [created] = await db
+      .insert(users)
+      .values({
+        email: parsed.data.email,
+        name: parsed.data.name,
+        passwordHash,
+        role: parsed.data.role,
+      })
+      .returning({ id: users.id });
+    newUserId = created.id;
   } catch (err) {
     const msg = err instanceof Error ? err.message : "Erreur";
     if (msg.includes("users_email_unique")) {
       return { ok: false, error: "Cet email est déjà utilisé." };
     }
     return { ok: false, error: "Impossible de créer l'utilisateur." };
+  }
+
+  // Applique la config de base du cabinet (clés, modèles, OCR, pipelines) pour
+  // que le nouveau collaborateur ait un seat fonctionnel dès sa 1ʳᵉ connexion.
+  // Best-effort : un échec du seed ne doit pas invalider la création du compte
+  // (l'admin pourra re-pousser les défauts depuis /admin/defaults).
+  try {
+    await applyCabinetDefaults(newUserId);
+  } catch (err) {
+    console.error("applyCabinetDefaults failed for new user", newUserId, err);
   }
 
   await recordAudit({

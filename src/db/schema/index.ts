@@ -13,6 +13,7 @@ export * from "./mcp-servers";
 export * from "./tabular-reviews";
 export * from "./workflows";
 export * from "./cabinet-settings";
+export * from "./cabinet-defaults";
 export * from "./audit-log";
 export * from "./pipelines";
 export * from "./model-settings";

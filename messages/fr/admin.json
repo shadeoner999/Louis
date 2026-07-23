@@ -6,8 +6,61 @@
     "groupSecurity": "Sécurité",
     "overview": "Vue d'ensemble",
     "configuration": "Configuration",
+    "defaults": "Config par défaut",
     "users": "Utilisateurs",
     "auditLog": "Journal d'audit"
+  },
+  "defaults": {
+    "title": "Configuration par défaut",
+    "subtitle": "Définissez la config de base du cabinet (clés, modèles, OCR). Elle est copiée dans chaque nouveau compte à sa création — le collaborateur a un seat fonctionnel dès sa première connexion, et reste libre de tout modifier ensuite.",
+    "keys": {
+      "title": "Clés provider par défaut",
+      "help": "Copiées dans le compte de chaque nouvel utilisateur. La clé marquée par défaut est utilisée par le chat et les pipelines.",
+      "provider": "Provider",
+      "label": "Libellé",
+      "labelPlaceholder": "Ex. Mistral cabinet",
+      "apiKey": "Clé API",
+      "baseUrl": "URL de base",
+      "defaultBadge": "Par défaut",
+      "setDefault": "Définir par défaut",
+      "delete": "Supprimer",
+      "saveWithoutTest": "Enregistrer sans tester",
+      "savedTested": "Clé testée et ajoutée aux défauts.",
+      "saved": "Clé ajoutée aux défauts.",
+      "testing": "Test…",
+      "add": "Ajouter la clé"
+    },
+    "models": {
+      "title": "Modèles par défaut",
+      "help": "Les modèles cochés sont activés dans les pickers de chaque nouvel utilisateur."
+    },
+    "ocr": {
+      "title": "OCR par défaut",
+      "help": "Moteur d'OCR appliqué par défaut aux nouveaux comptes pour les PDF scannés.",
+      "autoLabel": "Automatique",
+      "autoDesc": "Louis choisit la meilleure voie disponible (recommandé).",
+      "mistralLabel": "Mistral OCR",
+      "mistralDesc": "Endpoint OCR dédié de Mistral. Nécessite une clé Mistral.",
+      "visionLabel": "Modèle de vision",
+      "visionDesc": "OCR via un modèle multimodal de votre choix.",
+      "tesseractLabel": "Tesseract (local)",
+      "tesseractDesc": "100 % local, gratuit, hors-ligne.",
+      "provider": "Provider",
+      "model": "Modèle multimodal",
+      "noProvider": "Aucune clé par défaut",
+      "visionNote": "Au seed, la clé copiée de ce provider dans le compte de l'utilisateur est utilisée. Sans clé résolvable, on retombe sur le mode automatique.",
+      "saved": "Préférence OCR enregistrée.",
+      "saving": "Enregistrement…",
+      "save": "Enregistrer l'OCR"
+    },
+    "push": {
+      "title": "Appliquer aux comptes existants",
+      "help": "Re-pousse les défauts vers des comptes déjà créés. Idempotent : n'écrase jamais les personnalisations existantes des utilisateurs.",
+      "done": "Défauts appliqués à {count} compte(s).",
+      "applySelected": "Appliquer à la sélection ({count})",
+      "applyAll": "Appliquer à tous",
+      "applying": "Application…"
+    }
   },
   "overview": {
     "title": "Vue d'ensemble",
