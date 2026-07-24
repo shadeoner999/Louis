@@ -48,12 +48,12 @@ export function DefaultChatModelSection({
   }
 
   return (
-    <section className="space-y-4">
+    <section className="rounded-xl border border-border bg-card/50 p-4 space-y-3">
       <div>
-        <h2 className="font-heading text-xl tracking-tight">
+        <h2 className="font-heading text-lg tracking-tight">
           {t("defaultChat.title")}
         </h2>
-        <p className="mt-1 text-sm text-muted-foreground">
+        <p className="mt-0.5 text-xs text-muted-foreground">
           {t("defaultChat.help")}
         </p>
       </div>

@@ -11,8 +11,9 @@
     "auditLog": "Audit log"
   },
   "defaults": {
+    "eyebrow": "Firm",
     "title": "Default configuration",
-    "subtitle": "Define the firm's entire base config (keys, models, default chat model, OCR, MCP servers, connectors, skills). It is copied into every new account on creation — collaborators get a working seat from their first login, and remain free to change and extend everything afterwards.",
+    "subtitle": "The firm's base config, copied into every new account on creation: a working seat from the first login, which collaborators remain free to change afterwards.",
     "keys": {
       "title": "Default provider keys",
       "help": "Copied into every new user's account. The key marked as default is used by chat and pipelines.",
@@ -32,7 +33,8 @@
     },
     "models": {
       "title": "Default models",
-      "help": "Checked models are enabled in every new user's pickers."
+      "help": "Derived from the keys above. Checked = enabled for every new user.",
+      "needKey": "Add a provider key first — the offered models derive from it."
     },
     "defaultChat": {
       "title": "Default chat model",

@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState, useTransition } from "react";
+import { useActionState, useState } from "react";
 import { useTranslations } from "next-intl";
 import { IconTrash } from "@tabler/icons-react";
 import { Button } from "@/components/ui/button";
@@ -32,7 +32,6 @@ export function DefaultConnectorsSection({
 }) {
   const t = useTranslations("admin.defaults");
   const [type, setType] = useState<ConnectorType>("piste");
-  const [, startTransition] = useTransition();
   const [state, formAction, pending] = useActionState<
     ActionResult | null,
     FormData
@@ -41,18 +40,18 @@ export function DefaultConnectorsSection({
   const meta = CONNECTOR_CATALOG[type];
 
   return (
-    <section className="space-y-4">
+    <section className="space-y-3">
       <div>
-        <h2 className="font-heading text-xl tracking-tight">
+        <h2 className="font-heading text-lg tracking-tight">
           {t("connectors.title")}
         </h2>
-        <p className="mt-1 text-sm text-muted-foreground">
+        <p className="mt-0.5 text-xs text-muted-foreground">
           {t("connectors.help")}
         </p>
       </div>
 
       {connectors.length > 0 && (
-        <ul className="divide-y divide-border rounded-lg border border-border">
+        <ul className="divide-y divide-border rounded-xl border border-border bg-card/50">
           {connectors.map((c) => (
             <li key={c.id} className="flex items-center gap-3 px-4 py-3">
               <div className="min-w-0 flex-1">
@@ -66,9 +65,7 @@ export function DefaultConnectorsSection({
               <button
                 type="button"
                 title={t("connectors.delete")}
-                onClick={() =>
-                  startTransition(() => deleteDefaultConnectorKey(c.id))
-                }
+                onClick={() => deleteDefaultConnectorKey(c.id)}
                 className="text-muted-foreground hover:text-destructive transition-colors"
               >
                 <IconTrash className="size-4" />
@@ -80,7 +77,7 @@ export function DefaultConnectorsSection({
 
       <form
         action={formAction}
-        className="space-y-3 rounded-lg border border-border p-4"
+        className="space-y-3 rounded-xl border border-border bg-card/50 p-4"
       >
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="space-y-1.5">

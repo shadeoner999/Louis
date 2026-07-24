@@ -37,14 +37,14 @@ export function PushSection({ users }: { users: UserRow[] }) {
   }
 
   return (
-    <section className="space-y-4">
+    <section className="rounded-xl border border-border bg-card/50 p-4 space-y-3">
       <div>
-        <h2 className="font-heading text-xl tracking-tight">{t("push.title")}</h2>
-        <p className="mt-1 text-sm text-muted-foreground">{t("push.help")}</p>
+        <h2 className="font-heading text-lg tracking-tight">{t("push.title")}</h2>
+        <p className="mt-0.5 text-xs text-muted-foreground">{t("push.help")}</p>
       </div>
 
       {users.length > 0 && (
-        <ul className="max-h-64 divide-y divide-border overflow-y-auto rounded-lg border border-border">
+        <ul className="max-h-56 divide-y divide-border overflow-y-auto rounded-lg border border-border bg-background">
           {users.map((u) => (
             <li key={u.id}>
               <label className="flex cursor-pointer items-center gap-3 px-4 py-2.5 hover:bg-accent/40">

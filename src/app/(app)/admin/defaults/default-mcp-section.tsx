@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useTransition } from "react";
+import { useActionState } from "react";
 import { useTranslations } from "next-intl";
 import { IconRefresh, IconTrash } from "@tabler/icons-react";
 import { Button } from "@/components/ui/button";
@@ -26,21 +26,20 @@ type McpRow = {
 
 export function DefaultMcpSection({ servers }: { servers: McpRow[] }) {
   const t = useTranslations("admin.defaults");
-  const [, startTransition] = useTransition();
   const [state, formAction, pending] = useActionState<
     ActionResult | null,
     FormData
   >(createDefaultMcpServer, null);
 
   return (
-    <section className="space-y-4">
+    <section className="space-y-3">
       <div>
-        <h2 className="font-heading text-xl tracking-tight">{t("mcp.title")}</h2>
-        <p className="mt-1 text-sm text-muted-foreground">{t("mcp.help")}</p>
+        <h2 className="font-heading text-lg tracking-tight">{t("mcp.title")}</h2>
+        <p className="mt-0.5 text-xs text-muted-foreground">{t("mcp.help")}</p>
       </div>
 
       {servers.length > 0 && (
-        <ul className="divide-y divide-border rounded-lg border border-border">
+        <ul className="divide-y divide-border rounded-xl border border-border bg-card/50">
           {servers.map((s) => (
             <li key={s.id} className="flex items-center gap-3 px-4 py-3">
               <div className="min-w-0 flex-1">
@@ -65,9 +64,7 @@ export function DefaultMcpSection({ servers }: { servers: McpRow[] }) {
               <button
                 type="button"
                 title={t("mcp.sync")}
-                onClick={() =>
-                  startTransition(() => syncDefaultMcpServer(s.id))
-                }
+                onClick={() => syncDefaultMcpServer(s.id)}
                 className="text-muted-foreground hover:text-foreground transition-colors"
               >
                 <IconRefresh className="size-4" />
@@ -75,9 +72,7 @@ export function DefaultMcpSection({ servers }: { servers: McpRow[] }) {
               <button
                 type="button"
                 title={t("mcp.delete")}
-                onClick={() =>
-                  startTransition(() => deleteDefaultMcpServer(s.id))
-                }
+                onClick={() => deleteDefaultMcpServer(s.id)}
                 className="text-muted-foreground hover:text-destructive transition-colors"
               >
                 <IconTrash className="size-4" />
@@ -89,7 +84,7 @@ export function DefaultMcpSection({ servers }: { servers: McpRow[] }) {
 
       <form
         action={formAction}
-        className="space-y-3 rounded-lg border border-border p-4"
+        className="space-y-3 rounded-xl border border-border bg-card/50 p-4"
       >
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="space-y-1.5">

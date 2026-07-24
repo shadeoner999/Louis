@@ -23,7 +23,6 @@ type SkillRow = {
 
 export function DefaultSkillsSection({ skills }: { skills: SkillRow[] }) {
   const t = useTranslations("admin.defaults");
-  const [, startTransition] = useTransition();
   const [showCustom, setShowCustom] = useState(false);
   const [form, setForm] = useState({
     name: "",
@@ -50,16 +49,16 @@ export function DefaultSkillsSection({ skills }: { skills: SkillRow[] }) {
   }
 
   return (
-    <section className="space-y-4">
+    <section className="space-y-3">
       <div>
-        <h2 className="font-heading text-xl tracking-tight">
+        <h2 className="font-heading text-lg tracking-tight">
           {t("skills.title")}
         </h2>
-        <p className="mt-1 text-sm text-muted-foreground">{t("skills.help")}</p>
+        <p className="mt-0.5 text-xs text-muted-foreground">{t("skills.help")}</p>
       </div>
 
       {skills.length > 0 && (
-        <ul className="divide-y divide-border rounded-lg border border-border">
+        <ul className="divide-y divide-border rounded-xl border border-border bg-card/50">
           {skills.map((s) => (
             <li key={s.id} className="flex items-start gap-3 px-4 py-3">
               <div className="min-w-0 flex-1">
@@ -71,9 +70,7 @@ export function DefaultSkillsSection({ skills }: { skills: SkillRow[] }) {
               <button
                 type="button"
                 title={t("skills.delete")}
-                onClick={() =>
-                  startTransition(() => deleteDefaultSkill(s.id))
-                }
+                onClick={() => deleteDefaultSkill(s.id)}
                 className="mt-0.5 text-muted-foreground hover:text-destructive transition-colors"
               >
                 <IconTrash className="size-4" />
@@ -96,11 +93,7 @@ export function DefaultSkillsSection({ skills }: { skills: SkillRow[] }) {
                 type="button"
                 disabled={already}
                 title={p.description}
-                onClick={() =>
-                  startTransition(() => {
-                    addDefaultSkillFromTemplate(p.slug);
-                  })
-                }
+                onClick={() => addDefaultSkillFromTemplate(p.slug)}
                 className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm transition-colors ${
                   already
                     ? "border-border text-muted-foreground/50 cursor-not-allowed"
@@ -116,7 +109,7 @@ export function DefaultSkillsSection({ skills }: { skills: SkillRow[] }) {
       </div>
 
       {showCustom ? (
-        <div className="space-y-3 rounded-lg border border-border p-4">
+        <div className="space-y-3 rounded-xl border border-border bg-card/50 p-4">
           <div className="space-y-1.5">
             <Label htmlFor="skillName">{t("skills.name")}</Label>
             <Input

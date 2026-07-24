@@ -40,16 +40,16 @@ export function DefaultKeysSection({ keys }: { keys: KeyRow[] }) {
   const meta = PROVIDER_CATALOG[type];
 
   return (
-    <section className="space-y-4">
+    <section className="space-y-3">
       <div>
-        <h2 className="font-heading text-xl tracking-tight">
+        <h2 className="font-heading text-lg tracking-tight">
           {t("keys.title")}
         </h2>
-        <p className="mt-1 text-sm text-muted-foreground">{t("keys.help")}</p>
+        <p className="mt-0.5 text-xs text-muted-foreground">{t("keys.help")}</p>
       </div>
 
       {keys.length > 0 && (
-        <ul className="divide-y divide-border rounded-lg border border-border">
+        <ul className="divide-y divide-border rounded-xl border border-border bg-card/50">
           {keys.map((k) => (
             <li key={k.id} className="flex items-center gap-3 px-4 py-3">
               <div className="min-w-0 flex-1">
@@ -96,7 +96,7 @@ export function DefaultKeysSection({ keys }: { keys: KeyRow[] }) {
         </ul>
       )}
 
-      <form action={formAction} className="space-y-3 rounded-lg border border-border p-4">
+      <form action={formAction} className="space-y-3 rounded-xl border border-border bg-card/50 p-4">
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="space-y-1.5">
             <Label htmlFor="type">{t("keys.provider")}</Label>

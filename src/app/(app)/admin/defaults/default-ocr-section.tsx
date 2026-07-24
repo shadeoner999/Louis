@@ -50,10 +50,10 @@ export function DefaultOcrSection({
   }
 
   return (
-    <section className="space-y-4">
+    <section className="rounded-xl border border-border bg-card/50 p-4 space-y-3">
       <div>
-        <h2 className="font-heading text-xl tracking-tight">{t("ocr.title")}</h2>
-        <p className="mt-1 text-sm text-muted-foreground">{t("ocr.help")}</p>
+        <h2 className="font-heading text-lg tracking-tight">{t("ocr.title")}</h2>
+        <p className="mt-0.5 text-xs text-muted-foreground">{t("ocr.help")}</p>
       </div>
 
       <div className="grid gap-2 sm:grid-cols-2">

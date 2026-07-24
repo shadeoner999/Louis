@@ -2,14 +2,21 @@
 
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
-import { Badge } from "@/components/ui/badge";
 import { PROVIDER_CATALOG, type ProviderType } from "@/lib/providers/catalog";
 import { MODEL_CATALOG } from "@/lib/providers/models";
 import { addDefaultModels, removeDefaultModel } from "./actions";
 
+/**
+ * Modèles par défaut — DÉRIVÉS des clés provider configurées. On ne propose
+ * que les modèles des providers pour lesquels une clé cabinet existe : la clé
+ * est la source, les modèles en découlent (cohérent avec le flux par-user
+ * `settings/models/library`). Aucune clé → invite à en ajouter une.
+ */
 export function DefaultModelsSection({
+  configuredTypes,
   enabledKeys,
 }: {
+  configuredTypes: ProviderType[];
   enabledKeys: string[];
 }) {
   const t = useTranslations("admin.defaults");
@@ -32,34 +39,43 @@ export function DefaultModelsSection({
       } else {
         await addDefaultModels({
           providerType,
-          models: [{ modelId: model.id, label: model.label, hint: model.hint ?? null }],
+          models: [
+            { modelId: model.id, label: model.label, hint: model.hint ?? null },
+          ],
         });
       }
     });
   }
 
-  const providers = Object.keys(MODEL_CATALOG) as ProviderType[];
+  const types = configuredTypes.filter((p) => (MODEL_CATALOG[p]?.length ?? 0) > 0);
 
   return (
-    <section className="space-y-4">
-      <div>
-        <h2 className="font-heading text-xl tracking-tight">
+    <section>
+      <div className="mb-3 flex items-baseline justify-between gap-2">
+        <h2 className="font-heading text-lg tracking-tight">
           {t("models.title")}
         </h2>
-        <p className="mt-1 text-sm text-muted-foreground">{t("models.help")}</p>
+        <span className="text-xs text-muted-foreground">{t("models.help")}</span>
       </div>
 
-      <div className="space-y-5">
-        {providers.map((p) => {
-          const models = MODEL_CATALOG[p];
-          if (models.length === 0) return null;
-          return (
-            <div key={p} className="space-y-2">
-              <p className="text-xs uppercase tracking-wider text-muted-foreground font-semibold">
-                {PROVIDER_CATALOG[p].label}
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {models.map((m) => {
+      {types.length === 0 ? (
+        <p className="rounded-xl border border-dashed border-border px-4 py-6 text-center text-sm text-muted-foreground">
+          {t("models.needKey")}
+        </p>
+      ) : (
+        <div className="rounded-xl border border-border bg-card/50 divide-y divide-border">
+          {types.map((p) => (
+            <div key={p} className="px-4 py-3">
+              <div className="mb-2 flex items-center gap-2">
+                <span className="text-sm font-medium">
+                  {PROVIDER_CATALOG[p].label}
+                </span>
+                <span className="text-[10px] uppercase tracking-wider text-foreground/60 border border-border rounded-full px-1.5 py-0.5">
+                  {PROVIDER_CATALOG[p].sovereignty.toUpperCase()}
+                </span>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {MODEL_CATALOG[p].map((m) => {
                   const key = `${p}:${m.id}`;
                   const on = enabled.has(key);
                   return (
@@ -68,26 +84,22 @@ export function DefaultModelsSection({
                       type="button"
                       onClick={() => toggle(p, m)}
                       aria-pressed={on}
-                      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm transition-colors ${
+                      title={m.hint}
+                      className={`rounded-full border px-2.5 py-1 text-xs transition-colors ${
                         on
-                          ? "border-primary bg-primary/10 text-foreground"
+                          ? "border-primary/40 bg-primary/10 text-foreground"
                           : "border-border text-muted-foreground hover:text-foreground hover:bg-accent/60"
                       }`}
                     >
                       {m.label}
-                      {m.hint && (
-                        <Badge variant="secondary" className="text-[10px]">
-                          {m.hint}
-                        </Badge>
-                      )}
                     </button>
                   );
                 })}
               </div>
             </div>
-          );
-        })}
-      </div>
+          ))}
+        </div>
+      )}
     </section>
   );
 }
