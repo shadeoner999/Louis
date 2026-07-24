@@ -4,9 +4,15 @@ import {
   cabinetDefaultProviderKeys,
   cabinetDefaultModels,
   cabinetDefaultOcr,
+  cabinetDefaultMcpServers,
+  cabinetDefaultConnectorKeys,
+  cabinetDefaultSkills,
   providerKeys,
   modelSettings,
   ocrSettings,
+  mcpServers,
+  connectorKeys,
+  skills,
 } from "@/db/schema";
 import { seedPresetsForUser } from "@/lib/orchestrator";
 
@@ -14,6 +20,10 @@ export type ApplyDefaultsSummary = {
   providerKeys: number;
   models: number;
   ocr: boolean;
+  mcpServers: number;
+  connectorKeys: number;
+  skills: number;
+  defaultChatModel: boolean;
 };
 
 /**
@@ -42,6 +52,10 @@ export async function applyCabinetDefaults(
     providerKeys: 0,
     models: 0,
     ocr: false,
+    mcpServers: 0,
+    connectorKeys: 0,
+    skills: 0,
+    defaultChatModel: false,
   };
 
   // 1. Clés provider ------------------------------------------------------
@@ -144,7 +158,123 @@ export async function applyCabinetDefaults(
     }
   }
 
-  // 4. Pipelines préfabriqués (idempotent) --------------------------------
+  // 4. Serveurs MCP -------------------------------------------------------
+  // Copie config + cache d'outils (toolsJson) tel quel : l'URL/headers sont
+  // partagés (MCP du cabinet), le cache reste valide. Chaque compte pourra
+  // re-synchroniser depuis /settings/mcp.
+  const defaultMcp = await db.select().from(cabinetDefaultMcpServers);
+  for (const s of defaultMcp) {
+    const inserted = await db
+      .insert(mcpServers)
+      .values({
+        userId,
+        label: s.label,
+        transport: s.transport,
+        url: s.url,
+        headersCiphertext: s.headersCiphertext,
+        headersIv: s.headersIv,
+        headersTag: s.headersTag,
+        toolsJson: s.toolsJson,
+        lastSyncedAt: s.lastSyncedAt,
+        lastSyncError: s.lastSyncError,
+        isActive: s.isActive,
+      })
+      .onConflictDoNothing({
+        target: [mcpServers.userId, mcpServers.label],
+      })
+      .returning({ id: mcpServers.id });
+    if (inserted.length > 0) summary.mcpServers += 1;
+  }
+
+  // 5. Connecteurs (Légifrance/Piste, Pappers) ----------------------------
+  const defaultConnectors = await db
+    .select()
+    .from(cabinetDefaultConnectorKeys);
+  for (const c of defaultConnectors) {
+    const inserted = await db
+      .insert(connectorKeys)
+      .values({
+        userId,
+        type: c.type,
+        label: c.label,
+        credentialsCiphertext: c.credentialsCiphertext,
+        credentialsIv: c.credentialsIv,
+        credentialsTag: c.credentialsTag,
+        isActive: c.isActive,
+      })
+      .onConflictDoNothing({
+        target: [connectorKeys.userId, connectorKeys.label],
+      })
+      .returning({ id: connectorKeys.id });
+    if (inserted.length > 0) summary.connectorKeys += 1;
+  }
+
+  // 6. Skills -------------------------------------------------------------
+  // Copiées avec isPreset=true (badge informatif) ; l'utilisateur reste libre
+  // de les désactiver, éditer ou supprimer.
+  const defaultSkills = await db.select().from(cabinetDefaultSkills);
+  for (const sk of defaultSkills) {
+    const inserted = await db
+      .insert(skills)
+      .values({
+        userId,
+        slug: sk.slug,
+        name: sk.name,
+        description: sk.description,
+        triggerHint: sk.triggerHint,
+        systemPrompt: sk.systemPrompt,
+        enabled: sk.enabled,
+        isPreset: true,
+      })
+      .onConflictDoNothing({
+        target: [skills.userId, skills.slug],
+      })
+      .returning({ id: skills.id });
+    if (inserted.length > 0) summary.skills += 1;
+  }
+
+  // 7. Modèle de chat par défaut ------------------------------------------
+  // Traité à part (et non dans l'insert des modèles) pour rester idempotent
+  // sans risquer de violer l'index partiel « un seul défaut par user » : on
+  // ne pose le flag que si l'utilisateur n'a pas déjà un défaut, et que le
+  // modèle cabinet est bien présent+activé chez lui.
+  const [defaultChat] = await db
+    .select({
+      providerType: cabinetDefaultModels.providerType,
+      modelId: cabinetDefaultModels.modelId,
+    })
+    .from(cabinetDefaultModels)
+    .where(eq(cabinetDefaultModels.isDefaultChat, true))
+    .limit(1);
+  if (defaultChat) {
+    const [existingDefault] = await db
+      .select({ id: modelSettings.id })
+      .from(modelSettings)
+      .where(
+        and(
+          eq(modelSettings.userId, userId),
+          eq(modelSettings.isDefaultChat, true)
+        )
+      )
+      .limit(1);
+    if (!existingDefault) {
+      const updated = await db
+        .update(modelSettings)
+        .set({ isDefaultChat: true, updatedAt: new Date() })
+        .where(
+          and(
+            eq(modelSettings.userId, userId),
+            eq(modelSettings.providerType, defaultChat.providerType),
+            eq(modelSettings.modelId, defaultChat.modelId),
+            eq(modelSettings.enabled, true)
+          )
+        )
+        .returning({ id: modelSettings.id });
+      if (updated.length > 0) summary.defaultChatModel = true;
+    }
+  }
+
+  // 8. Pipelines préfabriqués (idempotent) --------------------------------
   await seedPresetsForUser(userId);
 
   return summary;

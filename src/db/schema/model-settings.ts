@@ -6,6 +6,7 @@ import {
   timestamp,
   uniqueIndex,
 } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
 import { users } from "./users";
 
 /**
@@ -41,6 +42,14 @@ export const modelSettings = pgTable(
     label: text("label"),
     /** Hint optionnel (« Rapide, peu coûteux »…). */
     hint: text("hint"),
+    /**
+     * Modèle de chat présélectionné pour cet utilisateur au démarrage d'une
+     * nouvelle conversation (au plus un `true` par utilisateur, garanti par
+     * l'index partiel ci-dessous). Sème depuis les défauts cabinet
+     * (`cabinet_default_models.isDefaultChat`) ; à défaut, le chat retombe sur
+     * `DEFAULT_MODEL[type]` codé en dur.
+     */
+    isDefaultChat: boolean("is_default_chat").notNull().default(false),
     updatedAt: timestamp("updated_at").defaultNow().notNull(),
   },
   (t) => [
@@ -49,6 +58,10 @@ export const modelSettings = pgTable(
       t.providerType,
       t.modelId
     ),
+    // Au plus un modèle par défaut de chat par utilisateur.
+    uniqueIndex("model_settings_user_default_chat_idx")
+      .on(t.userId)
+      .where(sql`${t.isDefaultChat}`),
   ]
 );
 

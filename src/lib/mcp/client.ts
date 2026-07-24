@@ -5,6 +5,17 @@ import type { McpServer, CachedMcpTool } from "@/db/schema/mcp-servers";
 import { decrypt } from "@/lib/crypto";
 import { assertSafeUrl } from "@/lib/net-guard";
 
+/**
+ * Sous-ensemble « connexion » d'un serveur MCP : tout ce qu'il faut pour ouvrir
+ * un transport et lister/appeler les outils, sans dépendre de `userId`/`id`.
+ * Permet de réutiliser le client pour les gabarits `cabinet_default_mcp_servers`
+ * (qui n'ont pas de `userId`) comme pour les `mcp_servers` par-utilisateur.
+ */
+export type McpConnection = Pick<
+  McpServer,
+  "url" | "transport" | "headersCiphertext" | "headersIv" | "headersTag"
+>;
+
 const CLIENT_INFO = { name: "louis", version: "0.0.1" };
 const CONNECT_TIMEOUT_MS = 15_000;
 // Timeout d'APPEL (listTools / callTool) : sans ça, un serveur qui accepte la
@@ -28,7 +39,7 @@ function withTimeout<T>(p: Promise<T>, ms: number, message: string): Promise<T> 
   });
 }
 
-function decryptHeaders(server: McpServer): Record<string, string> {
+function decryptHeaders(server: McpConnection): Record<string, string> {
   if (!server.headersCiphertext || !server.headersIv || !server.headersTag) {
     return {};
   }
@@ -40,7 +51,7 @@ function decryptHeaders(server: McpServer): Record<string, string> {
   return JSON.parse(json) as Record<string, string>;
 }
 
-async function buildTransport(server: McpServer) {
+async function buildTransport(server: McpConnection) {
   // Garde SSRF : l'URL du serveur MCP est fournie par l'utilisateur et fetchée
   // depuis le réseau du cabinet. assertSafeUrl bloque les cibles link-local /
   // métadonnées cloud (et, en mode strict, le LAN/localhost).
@@ -63,7 +74,7 @@ async function buildTransport(server: McpServer) {
 }
 
 async function withClient<T>(
-  server: McpServer,
+  server: McpConnection,
   fn: (client: Client) => Promise<T>
 ): Promise<T> {
   const transport = await buildTransport(server);
@@ -84,7 +95,9 @@ async function withClient<T>(
   }
 }
 
-export async function mcpListTools(server: McpServer): Promise<CachedMcpTool[]> {
+export async function mcpListTools(
+  server: McpConnection
+): Promise<CachedMcpTool[]> {
   return withClient(server, async (client) => {
     const result = await client.listTools();
     return result.tools.map((t) => ({

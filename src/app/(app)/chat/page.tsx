@@ -9,6 +9,7 @@ import {
   documents,
   documentFolders,
   messages,
+  modelSettings,
   pipelineAgents,
   pipelines,
   projects,
@@ -255,6 +256,34 @@ export default async function ChatPage({
     }));
     totalInputTokens = rows.reduce((n, r) => n + (r.inputTokens ?? 0), 0);
     totalOutputTokens = rows.reduce((n, r) => n + (r.outputTokens ?? 0), 0);
+  } else {
+    // Nouvelle conversation : présélectionne le modèle de chat par défaut de
+    // l'utilisateur (semé depuis les défauts cabinet, cf. cabinet-defaults) au
+    // lieu de la constante codée en dur DEFAULT_MODEL[type]. On n'applique le
+    // défaut que si une clé provider du bon type existe, pour garder la clé et
+    // le modèle cohérents (le picker dérive le type de la clé sélectionnée).
+    const [defaultChat] = await db
+      .select({
+        providerType: modelSettings.providerType,
+        modelId: modelSettings.modelId,
+      })
+      .from(modelSettings)
+      .where(
+        and(
+          eq(modelSettings.userId, userId),
+          eq(modelSettings.isDefaultChat, true),
+          eq(modelSettings.enabled, true)
+        )
+      )
+      .limit(1);
+    if (defaultChat) {
+      // activeKeys est trié isDefault DESC → la clé par défaut du type gagne.
+      const match = activeKeys.find((k) => k.type === defaultChat.providerType);
+      if (match) {
+        initialProviderKeyId = match.id;
+        initialModelId = defaultChat.modelId;
+      }
+    }
   }
 
   // H4 : mapping slug → libellé des compétences activées, pour afficher

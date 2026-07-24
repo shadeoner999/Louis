@@ -12,7 +12,7 @@
   },
   "defaults": {
     "title": "Default configuration",
-    "subtitle": "Define the firm's base config (keys, models, OCR). It is copied into every new account on creation — collaborators get a working seat from their first login, and remain free to change everything afterwards.",
+    "subtitle": "Define the firm's entire base config (keys, models, default chat model, OCR, MCP servers, connectors, skills). It is copied into every new account on creation — collaborators get a working seat from their first login, and remain free to change and extend everything afterwards.",
     "keys": {
       "title": "Default provider keys",
       "help": "Copied into every new user's account. The key marked as default is used by chat and pipelines.",
@@ -34,6 +34,15 @@
       "title": "Default models",
       "help": "Checked models are enabled in every new user's pickers."
     },
+    "defaultChat": {
+      "title": "Default chat model",
+      "help": "Model preselected when starting a new conversation, among the default models above. Users can always switch per conversation.",
+      "empty": "Enable at least one default model first to designate one.",
+      "none": "None (automatic behavior)",
+      "saved": "Default chat model saved.",
+      "saving": "Saving…",
+      "save": "Save"
+    },
     "ocr": {
       "title": "Default OCR",
       "help": "OCR engine applied by default to new accounts for scanned PDFs.",
@@ -52,6 +61,47 @@
       "saved": "OCR preference saved.",
       "saving": "Saving…",
       "save": "Save OCR"
+    },
+    "mcp": {
+      "title": "Default MCP servers",
+      "help": "MCP servers copied into every new account (URL, encrypted auth headers, tools cache). Each user can re-sync or disable them.",
+      "label": "Label",
+      "labelPlaceholder": "e.g. Firm tools",
+      "transport": "Transport",
+      "url": "URL",
+      "headers": "Headers (JSON, optional)",
+      "headersHelp": "e.g. Bearer tokens / auth headers. Encrypted at rest.",
+      "toolsCount": "{count, plural, one {# tool} other {# tools}}",
+      "sync": "Re-sync",
+      "delete": "Delete",
+      "saved": "MCP server added to defaults.",
+      "testing": "Syncing…",
+      "add": "Add server"
+    },
+    "connectors": {
+      "title": "Default connectors",
+      "help": "Légifrance (PISTE) / Pappers credentials copied into every new account. Each user can test them from their settings.",
+      "type": "Connector",
+      "label": "Label",
+      "labelPlaceholder": "e.g. Firm PISTE",
+      "delete": "Delete",
+      "saved": "Connector added to defaults.",
+      "saving": "Saving…",
+      "add": "Add connector"
+    },
+    "skills": {
+      "title": "Default skills",
+      "help": "Skills copied (enabled) into every new account. Import from the library or write your own. Users remain free to disable, edit or delete them.",
+      "library": "Library",
+      "delete": "Delete",
+      "addCustom": "Write a skill",
+      "name": "Name",
+      "description": "Description",
+      "triggerHint": "Trigger hint",
+      "systemPrompt": "System prompt",
+      "cancel": "Cancel",
+      "create": "Add",
+      "saving": "Saving…"
     },
     "push": {
       "title": "Apply to existing accounts",

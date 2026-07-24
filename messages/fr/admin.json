@@ -12,7 +12,7 @@
   },
   "defaults": {
     "title": "Configuration par défaut",
-    "subtitle": "Définissez la config de base du cabinet (clés, modèles, OCR). Elle est copiée dans chaque nouveau compte à sa création — le collaborateur a un seat fonctionnel dès sa première connexion, et reste libre de tout modifier ensuite.",
+    "subtitle": "Définissez toute la config de base du cabinet (clés, modèles, modèle de chat par défaut, OCR, serveurs MCP, connecteurs, skills). Elle est copiée dans chaque nouveau compte à sa création — le collaborateur a un seat fonctionnel dès sa première connexion, et reste libre de tout modifier et enrichir ensuite.",
     "keys": {
       "title": "Clés provider par défaut",
       "help": "Copiées dans le compte de chaque nouvel utilisateur. La clé marquée par défaut est utilisée par le chat et les pipelines.",
@@ -34,6 +34,15 @@
       "title": "Modèles par défaut",
       "help": "Les modèles cochés sont activés dans les pickers de chaque nouvel utilisateur."
     },
+    "defaultChat": {
+      "title": "Modèle de chat par défaut",
+      "help": "Modèle présélectionné au démarrage d'une nouvelle conversation, parmi les modèles par défaut ci-dessus. L'utilisateur peut toujours en changer par conversation.",
+      "empty": "Activez d'abord au moins un modèle par défaut pour en désigner un.",
+      "none": "Aucun (comportement automatique)",
+      "saved": "Modèle de chat par défaut enregistré.",
+      "saving": "Enregistrement…",
+      "save": "Enregistrer"
+    },
     "ocr": {
       "title": "OCR par défaut",
       "help": "Moteur d'OCR appliqué par défaut aux nouveaux comptes pour les PDF scannés.",
@@ -52,6 +61,47 @@
       "saved": "Préférence OCR enregistrée.",
       "saving": "Enregistrement…",
       "save": "Enregistrer l'OCR"
+    },
+    "mcp": {
+      "title": "Serveurs MCP par défaut",
+      "help": "Serveurs MCP copiés dans chaque nouveau compte (URL, headers d'auth chiffrés, cache d'outils). Chaque utilisateur pourra les re-synchroniser ou les désactiver.",
+      "label": "Libellé",
+      "labelPlaceholder": "Ex. Outils cabinet",
+      "transport": "Transport",
+      "url": "URL",
+      "headers": "Headers (JSON, optionnel)",
+      "headersHelp": "Ex. jetons Bearer / en-têtes d'auth. Chiffrés au repos.",
+      "toolsCount": "{count, plural, one {# outil} other {# outils}}",
+      "sync": "Re-synchroniser",
+      "delete": "Supprimer",
+      "saved": "Serveur MCP ajouté aux défauts.",
+      "testing": "Synchronisation…",
+      "add": "Ajouter le serveur"
+    },
+    "connectors": {
+      "title": "Connecteurs par défaut",
+      "help": "Identifiants Légifrance (PISTE) / Pappers copiés dans chaque nouveau compte. Chaque utilisateur pourra les tester depuis ses paramètres.",
+      "type": "Connecteur",
+      "label": "Libellé",
+      "labelPlaceholder": "Ex. PISTE cabinet",
+      "delete": "Supprimer",
+      "saved": "Connecteur ajouté aux défauts.",
+      "saving": "Enregistrement…",
+      "add": "Ajouter le connecteur"
+    },
+    "skills": {
+      "title": "Skills par défaut",
+      "help": "Compétences copiées (activées) dans chaque nouveau compte. Importez-en depuis la bibliothèque ou rédigez les vôtres. L'utilisateur reste libre de les désactiver, éditer ou supprimer.",
+      "library": "Bibliothèque",
+      "delete": "Supprimer",
+      "addCustom": "Rédiger une skill",
+      "name": "Nom",
+      "description": "Description",
+      "triggerHint": "Indice de déclenchement",
+      "systemPrompt": "System prompt",
+      "cancel": "Annuler",
+      "create": "Ajouter",
+      "saving": "Enregistrement…"
     },
     "push": {
       "title": "Appliquer aux comptes existants",
